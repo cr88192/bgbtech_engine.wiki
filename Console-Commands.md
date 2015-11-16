@@ -15,5 +15,12 @@ Alternately:
 * _cvarname_: display contents of a cvar
 * _cvarname_ _value_: assign a value to a cvar
 
-* ;<scriptexpr>: evaluate a BGBScript expression
+* ; _scriptexpr_ : evaluate a BGBScript expression
 * ...
+
+Within console-script files:
+ eval {
+   _code_
+ }
+
+evaluate a block of script code.
