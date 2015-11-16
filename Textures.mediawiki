@@ -11,7 +11,8 @@ Textures are generally stored as multiple files:
 ** Base Image, gives the logical dimensions (in units) and a low-resolution base texture.
 ** Generally, this file is needed even if it doesn't really hold anything useful.
 * ''path''.txt
-** Gives info about the material, which may give special rendering features.
+** This is the Texture Info file.
+** Gives information about the texture, which may give special rendering features.
 ** For shader effects, this is generally the main relevant file.
 * ''path''_alt.''ext''
 ** Gives an alternate higher-resolution texture.
@@ -24,7 +25,7 @@ Textures are generally stored as multiple files:
 * ''path''_spec.''ext''
 ** Gives the specular map.
 
-Text Info
+Texture Info
 * $flags ''flags''
 ** Gives a list of material flags.
 * $shader ''name''
