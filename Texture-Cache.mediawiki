@@ -1,0 +1,37 @@
+The texture cache is a ZIP file used to cache textures converted into the native compressed texture format (generally BC7).
+
+These files use a BPX extension.
+The file format is basically BMP, except that members of the headers are aligned to their native alignments, and the image data is mip-mapped compressed texture data. The compression field stores the FOURCC of the compressed-texture format.
+
+ typedef struct {
+ //BMP File Header
+ unsigned short tag; //BM, 0x4D42
+ /* implicit pad exists here */
+ unsigned int filesize;
+ unsigned int resv; //reserved, zero
+ unsigned int dataoffs;
+ //BMP Info Header
+ unsigned int infosize;
+ unsigned int width;
+ unsigned int height;
+ unsigned short planes;
+ unsigned short bpp;
+ unsigned int compression;
+ unsigned int imagesize;
+ unsigned int hdensity;
+ unsigned int vdensity;
+ unsigned int numcolors;
+ unsigned int numimportant;
+ }BMPHeader;
+
+compression:
+* 'BC7 ': BC7
+* 'BC6H': BC6H
+* 'DXT1': DXT1/BC1
+* 'DXT5': DXT5/BC3
+
+The image data is not stored compressed, however storage within the ZIP based container may effectively result in the image data being Deflate-compressed.
+
+BPX was originally meant to be a hacked BMP, but a bug resulted in the fields being aligned.
+
+Magic may be either 'BM' or 'BMPX' (with the implicit pad bytes interpreted as part of a FOURCC).
