@@ -38,6 +38,6 @@ Which may contain brush definitions:
 
 The 3 vertices define a plane face, and the plane faces will intersect to define a solid brush.
 Alternatively, Valve220 style brush faces may be used:
-* ( x0 y0 z0 ) ( x1 y1 z1 ) ( x2 y2 z2 ) texture [ sx sy sz soffs ] [ tx ty tz toffs ]
+ ( x0 y0 z0 ) ( x1 y1 z1 ) ( x2 y2 z2 ) texture [ sx sy sz soffs ] [ tx ty tz toffs ]
 
 These define the face's texture orientation in terms of a pair of vectors.
