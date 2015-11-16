@@ -9,6 +9,7 @@ Generally, additional tag or component layers are not used. Most normal images c
 Textures are generally stored as multiple files:
 * ''path.ext''
 ** Base Image, gives the logical dimensions (in units) and a low-resolution base texture.
+** Generally, this is needed even if it doesn't really hold anything useful.
 * ''path''.txt
 ** Gives info about the material, which may give special rendering features.
 * ''path''_alt.''ext''
@@ -18,5 +19,18 @@ Textures are generally stored as multiple files:
 ** Generally RGB holds the normal with Alpha holding the depth.
 * ''path''_luma.''ext''
 ** Gives the luma/glow map.
+** RGB gives the color to be added to the normal light output.
 * ''path''_spec.''ext''
 ** Gives the specular map.
+
+Text Info
+* $flags ''flags''
+** Gives a list of material flags.
+* $shader ''name''
+** Gives a GLSL shader.
+* $fparm ''num'' ''val''
+** Gives a float parameter for a shader.
+* $vparm ''num'' ''x'' ''y'' ''z'' ''w''
+** Gives a vector parameter for a shader.
+* $video ''name''
+** Use a video file as the texture.
