@@ -9,9 +9,10 @@ Generally, additional tag or component layers are not used. Most normal images c
 Textures are generally stored as multiple files:
 * ''path.ext''
 ** Base Image, gives the logical dimensions (in units) and a low-resolution base texture.
-** Generally, this is needed even if it doesn't really hold anything useful.
+** Generally, this file is needed even if it doesn't really hold anything useful.
 * ''path''.txt
 ** Gives info about the material, which may give special rendering features.
+** For shader effects, this is generally the main relevant file.
 * ''path''_alt.''ext''
 ** Gives an alternate higher-resolution texture.
 * ''path''_norm.''ext''
