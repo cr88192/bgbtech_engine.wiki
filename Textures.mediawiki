@@ -119,16 +119,81 @@ Texture Info
 * $sun_light ''val''
 ** Gives the brightness of the sun.
 
+* $warp_speed ''value''
+* $warp_scale ''value''
+* $warp_trans ''x'' ''y'' ''z''
+** give parameters for warp effects.
+
+* $video ''name''
+** Use a video file as the texture.
+
 * $shader ''name''
 ** Gives a GLSL shader.
 * $fparm ''num'' ''val''
 ** Gives a float parameter for a shader.
 * $vparm ''num'' ''x'' ''y'' ''z'' ''w''
 ** Gives a vector parameter for a shader.
-* $video ''name''
-** Use a video file as the texture.
+* $texparm ''num'' ''texname''
+** Gives a texture parameter for a shader.
+
 * $fparm_name ''num'' ''name'' ''val''
 ** Gives a named float parameter for a shader.
 ** This name indicates the GLSL uniform which accepts this parameter.
 * $vparm_name ''num'' ''name'' ''x'' ''y'' ''z'' ''w''
 ** Gives a named vector parameter for a shader.
+* $texparm_name ''num'' ''name'' ''texname''
+** Gives a named texture parameter for a shader.
+
+* $fparm_cvar ''num'' ''name'' ''cvar''
+** Gives a named float parameter for a shader, as taken from a cvar.
+* $vparm_cvar ''num'' ''name'' ''cvar''
+** Gives a named vector parameter for a shader, as taken from a cvar.
+
+* $tex_glow ''texname''
+* $tex_normal ''texname''
+* $tex_specular ''texname''
+* $tex_gloss ''texname''
+** Use a given texture for a given map for the lighting material.
+
+* $ambient ''r'' ''g'' ''b'' ''a''
+* $diffuse ''r'' ''g'' ''b'' ''a''
+* $specular ''r'' ''g'' ''b'' ''a''
+* $emission ''r'' ''g'' ''b'' ''a''
+* $shininess ''r'' ''g'' ''b'' ''a''
+** Set material properties for lighting effects.
+* $ambient_u ''v''
+* $diffuse_u ''v''
+* $specular_u ''v''
+* $emission_u ''v''
+* $shininess_u ''v''
+** Set material properties for lighting effects.
+** These set RGB to a single value.
+
+* $blend ''mode''
+* $blend ''sfunc'' ''dfunc''
+** Sets the blending mode for a material.
+** This may be either via a named blending mode, or via a pair of blending functions.
+
+* $anim_next ''name''
+** Next frame image for animated textures.
+
+* $layer ''texname''
+** Layer image for multi-layer texture effects.
+** Multi-layer textures are drawn by drawing the same geometry multiple times using each texture in the sequence.
+
+
+* $begin_frame ''texname''
+* ...
+* $end_frame
+* $end_frame_loop
+** Define an animation frame.
+** Commands within the frame apply to a specific frame image.
+
+* $begin_layer ''texname''
+* ...
+* $end_layer
+** Define a layer.
+** Commands within the layer apply to a specific layer image.
+
+* $flags_prev
+* Copy flags from prior image.
