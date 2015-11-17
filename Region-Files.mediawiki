@@ -1,0 +1,29 @@
+Stored in 'region/'
+
+Each region represents a grid of chunks.
+
+Chunks are generally 16x16x16 blocks. These are compressed and stored individually within the region.
+
+Each region is 32x32x8 chunks. Coordinates within a region are local to that region.
+
+The exact storage format of chunks varies, where chunks may be stored either:
+* With each voxel fully defined individually.
+* As a table of voxel definitions, with each voxel as an index into this table (generally a byte index).
+* Voxel data is stored in an RLEB compressed form.
+
+RLEB:
+* Most byte values may be encoded directly.
+* A special byte, by default 0xFE, escapes a run.
+* 0xFE, length, value
+** Gives an encoded run.
+
+Possible:
+* Rice-coded chunks.
+* 1..256: Encode a raw byte value
+* (-1)..(-64): Encodes an index into an index table.
+** Use MTF and/or slide index forward.
+* 0: Escape
+** Followed by sign folded value:
+** 0: EOB
+** >0: LZ Run, 1-N bytes, followed by distance.
+** <0: RLE Run, 1-N bytes.
