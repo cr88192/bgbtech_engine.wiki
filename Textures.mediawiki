@@ -28,6 +28,97 @@ Textures are generally stored as multiple files:
 Texture Info
 * $flags ''flags''
 ** Gives a list of material flags.
+** alpha, may be translucent (uses alpha blending)
+** valpha, 'view alpha'
+** nonsolid, makes geometry non-solid
+** detail, represents a detail feature, not drawn from far away
+** nocsg, does not CSG clip
+** fullbright, render at full brightness (not subject to lighting)
+** window, may be seen through, does not occlude visibility.
+*** by itself, does not necessarily imply use of alpha blending.
+** nodraw, geometry using this should not be rendered.
+
+** warpst, do a time based warp of the texture coordinates
+** warpxyz, do a time-based warp of the vertex coordinates
+** scrollst, texture coordinates should scroll
+** nbulge, vertex should warp along plane normal.
+** jiggle, use an inertial jiggle effect in animations.
+
+** fluid
+*** generic fluid, defaults to water
+*** fluids make materials non-solid
+*** players in fluids will have overlay effects and "swimming" mechanics
+** water, material represents clear water (drowning damage).
+** slime, material represents toxic slime (mild damage).
+** lava, material represents lava (rapid damage).
+** sewer, material represents brown clouded water.
+** portal, represents the inside of a portal.
+** nowateroverlay, for fluids, disable the warping overlay effect.
+
+** noshadow, does not cast a shadow.
+** lightvol, represents a light volume effect (crepuscular rays).
+** newscreen, shader effects should use an up-to-date copy of screen texture.
+** keepscreen, shader effects may use an outdated screen texture.
+** lightmat, material uses advanced lighting-material effect (normal maps, ...)
+** gloss, should use a glossy overlay effect (such as environment mapping)
+** fog, represents a fog volume.
+
+** origin, represents an origin pivot for a brush-model
+** antiportal, material is used to occlude scene visibility.
+*** this is a special anti-portal effect, rather than the implicit occlusion effect of normal geometry.
+** decal, draw as a decal effect
+** voxel, material should be created in-scene using voxels (rather than brush geometry)
+** decal_pos, decal with additive blending (lightens geometry)
+** decal_neg, decal with subtractive blending (darkens geometry)
+** decal_alpha, decal with alpha blending
+
+** unbreakable, represents something which can't be destroyed
+** partialblock, for voxels, the material does not fill the block.
+** nodepthwrite, rendering this does not update the depth buffer.
+
+* $material ''name''
+** Represents the general class of material.
+** This may effect secondary effects, such as particles, sound effects, or effects on contact with the object.
+** solid, generic solid
+** sky, represents a view of the sky, logically this represents open air, but may be solid.
+** glass, represents something glass, such as a glass window.
+** wood, represents something made out of wood.
+** metal, represents something made out of metal.
+** flesh, represents something squishy and meaty.
+** concrete, represents concrete.
+** foam, represents a foam-like material.
+** computer, represents something electronic or computer-like.
+** unbreakable_glass, glass which can't be broken.
+** stone, represents stone.
+** sludge, represents toxic sludge, damages on contact.
+
+* $lightvol ''alpha''
+** gives the intensity of the light volume effect.
+* $fog ''r'' ''g'' ''b'' ''a''
+** gives the color effect for fog volumes
+* $alpha ''alpha''
+** Draw at a given opacity.
+* $gloss ''amount''
+** Gives how glossy the material should be.
+* $scale ''xyscale''
+* $scale ''xscale'' ''yscale''
+** Scale the texture
+* $size ''xysize''
+* $size ''xsize'' ''ysize''
+** Gives the logical resolution of the image.
+* $scale_size ''xyscale''
+* $scale_size ''xscale'' ''yscale''
+** Scale the logical resolution by a given amount.
+
+* $sky ''name''
+** Material represents a view of the sky, to be drawn with a particular skybox
+* $sun_origin ''x'' ''y'' ''z''
+** Gives the location of the sun.
+* $sun_color ''r'' ''g'' ''b''
+** Gives the color of the sun.
+* $sun_light ''val''
+** Gives the brightness of the sun.
+
 * $shader ''name''
 ** Gives a GLSL shader.
 * $fparm ''num'' ''val''
@@ -36,3 +127,8 @@ Texture Info
 ** Gives a vector parameter for a shader.
 * $video ''name''
 ** Use a video file as the texture.
+* $fparm_name ''num'' ''name'' ''val''
+** Gives a named float parameter for a shader.
+** This name indicates the GLSL uniform which accepts this parameter.
+* $vparm_name ''num'' ''name'' ''x'' ''y'' ''z'' ''w''
+** Gives a named vector parameter for a shader.
