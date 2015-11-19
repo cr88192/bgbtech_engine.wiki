@@ -1,0 +1,22 @@
+
+== SPIR-V ==
+
+Sort of like LLVM-IR, but different.
+
+Not likely ideal for an interpreter, but could likely be converted into reasonable threaded code.
+
+
+== uTex ==
+
+Represents 4x4 pixels in 32 bits. Average of 2bpp.
+
+* 0bbb-bggg grrr-rddd pppp-pppp pppp-pppp  (4x4x1)
+** r=avg red
+** g=avg green
+** b=avg blue
+** s=shared red/blue
+** d=distance (Ymax-Yavg)
+** p=pixel data
+* 10rr-rrrr gggg-gggb bbbb-bddd pppp-pppp (2x2x2)
+* 1111-1110 rrrr-rrrr gggg-gggg bbbb-bbbb (flat)
+
