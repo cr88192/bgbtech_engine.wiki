@@ -1,0 +1,27 @@
+Possible compressed cache format for 3D models.
+
+Issue:
+* Loading models from a textual format (such as AC or SMD) isn't free.
+* Likewise, rebuilding LOD meshes also isn't free.
+
+
+== Format ==
+
+Will use BTIC style packaging:
+* 0xE0
+** End-Of-List Marker
+* 0xE1, len:WORD24, data:BYTE[len-4]
+* 0xE2, len:BYTE, data:BYTE[len-2]
+** Context-Specific Untagged Data
+* 0xE3, len:WORD24, tag:TWOCC, data:BYTE[len-6]
+* 0xE4, len:WORD24, tag:FOURCC, data:BYTE[len-8]
+** TWOCC or FOURCC tag, up to 16MB
+* 0xE5, len:BYTE, tag:TWOCC, data:BYTE[len-4]
+** TWOCC tag, up to 252 bytes
+* 0xE6, len:WORD56, tag:FOURCC, data:BYTE[len-12]
+** FOURCC tag
+* 0xE7, len:WORD24, tag:EIGHTCC, data:BYTE[len-12]
+* 0xE8, len:WORD24, tag:SIXTEENCC, data:BYTE[len-20]
+* 0xE9, len:WORD56, tag:EIGHTCC, data:BYTE[len-16]
+* 0xEA, len:WORD56, tag:SIXTEENCC, data:BYTE[len-24]
+** EIGHTCC or SIXTEENCC tag
