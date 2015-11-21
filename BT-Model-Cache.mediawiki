@@ -5,6 +5,21 @@ Issue:
 * Likewise, rebuilding LOD meshes also isn't free.
 
 
+may start work on a new 3D model format, most likely general information:
+* will have a mesh and a skeleton for LOD0 (full detail);
+* will likely also hold precomputed frames for LOD0.
+* will store meshes and precomputed frames for additional LOD levels (1-3 or 1-7, TDB).
+* TBD: should LOD meshes be able to use skeleton? (engine doesn't use them).
+
+Format may be a "cache" format, rather than used for primary model storage. it would then be similar to the texture cache, and deleting the cache ZIP would force rebuilding all the models.
+
+At LOD0 (where entity is close to the camera), character will typically be animated by linearly interpolating between the frames, or by calculating the pose from the skeleton and joint positions. Precomputed frames are generally used because endlessly recalculating the current pose from the skeletons can get expensive.
+
+At higher LOD levels, no interpolation is used. typically the model consists of a big VBO with all possible poses for that model at that LOD level. Typically the Vertex offset is changed according to the frame, and glDrawElements calls are used to draw the mesh.
+
+Likely vertex storage: nominally each vertex is 3 bytes, representing a value between the minimum and maximum extents of the model bounding box. these values will be be stored as deltas from a predicted value.
+
+
 == Format ==
 
 Will use BTIC style packaging:
