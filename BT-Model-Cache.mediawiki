@@ -6,18 +6,18 @@ Issue:
 
 
 may start work on a new 3D model format, most likely general information:
-* will have a mesh and a skeleton for LOD0 (full detail);
-* will likely also hold precomputed frames for LOD0.
-* will store meshes and precomputed frames for additional LOD levels (1-3 or 1-7, TDB).
+* Will have a mesh and a skeleton for LOD0 (full detail);
+* Will likely also hold precomputed vertex frames for LOD0.
+* Will store meshes and precomputed vertex frames for additional LOD levels (1-3 or 1-7, TDB).
 * TBD: should LOD meshes be able to use skeleton? (engine doesn't use them).
+
 
 Format may be a "cache" format, rather than used for primary model storage. it would then be similar to the texture cache, and deleting the cache ZIP would force rebuilding all the models.
 
 At LOD0 (where entity is close to the camera), character will typically be animated by linearly interpolating between the frames, or by calculating the pose from the skeleton and joint positions. Precomputed frames are generally used because endlessly recalculating the current pose from the skeletons can get expensive.
 
-At higher LOD levels, no interpolation is used. typically the model consists of a big VBO with all possible poses for that model at that LOD level. Typically the Vertex offset is changed according to the frame, and glDrawElements calls are used to draw the mesh.
 
-Likely vertex storage: nominally each vertex is 3 bytes, representing a value between the minimum and maximum extents of the model bounding box. these values will be be stored as deltas from a predicted value.
+At higher LOD levels, no interpolation is used. The model may consist of a big VBO with all possible poses for that model at that LOD level. Typically the offsets are changed according to the frame, and glDrawElements calls are used to draw the mesh in a given pose.
 
 
 == Format ==
@@ -40,3 +40,183 @@ Will use BTIC style packaging:
 * 0xE9, len:WORD56, tag:EIGHTCC, data:BYTE[len-16]
 * 0xEA, len:WORD56, tag:SIXTEENCC, data:BYTE[len-24]
 ** EIGHTCC or SIXTEENCC tag
+
+Top Level:
+Will consist of an EIGHTCC("BTMDLC00") marker, which will consist of a sequence of other markers. These markers will be regarded as top-level markers.
+
+Characters:
+* First Character:
+** 'A'..'Z': Must Understand
+** 'a'..'z': Optional (Metadata or Extension)
+* Second Character:
+** 'A'..'Z': Compound (contains other markers)
+** 'a'..'z': Primitive (contains free-form data)
+
+
+=== SKEL ===
+
+Skeleton 'SKEL' marker (Top Level).
+
+Consists of a series of Bone 'Bn' markers.
+* selfID:WORD
+** Identifies the current bone (1-N).
+* parentID:WORD
+** Identifies the parent bone (1-N, 0=No Parent).
+* origin:FLOAT[3]
+** Origin of this bone.
+* name:CHAR[16]
+** Name of this bone
+
+
+=== Skeletal Animation Sequence: ANSQ ===
+
+Animation Sequence (Top Level).
+
+TWOCC('Ah')
+* seqID:WORD
+** ID number for sequence (1-N)
+* seqNext:WORD
+** Default next sequence (SeqID for looping).
+* frameCount:WORD
+** Number of logical frames in this sequence.
+* resv:BYTE[10]
+* name:CHAR[16]
+** Name of this sequence.
+
+TWOCC('Fr')
+* Bone Frame
+* frameNumber:WORD
+** Logical frame number in this sequence.
+* boneCount:WORD
+** Number of Bone positions which follow.
+
+For each Bone Position:
+* boneID:WORD
+** Identifies the Bone
+* origin:HFLOAT[3]
+** Origin of the bone in this frame, given as a half-float vector
+* rotation:HFLOAT[9]
+** Rotation of the bone in this frame, given as a half-float 3x3 matrix.
+
+Not every bone needs to be encoded in every frame. Bones which are not stored are to be interpolated from frames where the positions are given.
+
+
+=== LODn ===
+
+Will be a FOURCC "LOD0".."LOD7" marker, each of which will hold a LOD mesh.
+
+FOURCC("MeSH"):
+* meshID:WORD
+** Logical mesh ID number.
+* elemStart:WORD
+** Starting index in elements array.
+* elemEnd:WORD
+** Ending index in elements array.
+* primType: BYTE
+** Primitive type for mesh.
+** 0=Triangles
+** 1=Triangle Strip
+** 2=Triangle Fan
+** 3=Quads
+** 4=Quad Strip
+* arrayFlag:
+** Bit-mask saying which arrays to use.
+** 1: XYZ
+** 2: RGBA
+** 4: ST
+** 8: Normal
+* resv:BYTE[8]
+* name:BYTE[16]
+* material:CHAR[96]
+
+FOURCC("VeL1") / FOURCC("VeL2") / FOURCC("VeL3"):
+* Vertex element indices, 8/16/24 bits.
+
+Marker also contains Vertex, Normal, and Coordinate Data.
+
+
+=== VASQ: Vertex Animation Sequence ===
+
+TWOCC('Ah'):
+* seqID:WORD
+** Sequence ID, keyed to matching ANSQ
+** This VASQ will represent the same animation sequence as the ANSQ header.
+
+TWOCC('Fr')
+* Vertex Frame
+* frameNumber:WORD
+** Logical frame number in this sequence.
+* frameFlag:BYTE
+* arrayCount:BYTE
+** Number of Array Offsets.
+* For each array:
+** ArrayID:BYTE
+** ArrayOffset:WORD24
+*** Array Offset (Array offset in vectors)
+
+ArrayID:
+* 0=Invalid
+* 1=XYZ (Vertex)
+* 2=RGBA (Color)
+* 3=ST (Texture Coord)
+* 4=NORM (Normal)
+* 5=Elements
+
+
+=== Vertex Data ===
+
+Vertex data will be encoded as big blobs of bytes storing delta coded vertices. The number of components allowed will depend on the array, and ranges between 2 and 4.
+
+Coordinates wider than the array are not allowed.
+Coordinates narrow than the array will copy the remaining components from the predictor.
+
+Vertex Data is encoded as:
+* 00-7F: Group of 1-128 vertices.
+** Encoded according to the current format.
+* 80-8E: Group of 1-15 zero vertices.
+* 8F NN: Group of 1-256 zero vertices.
+** Assumed to match exactly with the predicted values.
+* 90: Mark Vertex Position, IndexA
+* 91: Mark Vertex Position, IndexB
+* 92: Mark Vertex Position, IndexC
+* 93: IndexA=IndexB, IndexB=Current
+* 94: IndexB=IndexC, IndexC=Current
+* 95: IndexA=IndexB, IndexB=IndexC, IndexC=Current
+* 96 HH-HH: Set BoxSize (Half-Float)
+* 97 HH-HH-HH-HH: Set BoxSize (Float)
+* 98 TT: Set Vertex Type
+** 0=BoxByte (24 bits: 3x 8-bit)
+** 1=BoxWord (48 bits: 3x 16-bit)
+** 2=BoxByte (16 bits: 2x 8-bit)
+** 3=BoxWord (32 bits: 2x 16-bit)
+** 4=BoxByte (32 bits: 4x 8-bit)
+** 5=BoxWord (64 bits: 4x 16-bit)
+* 99 TT: Set Vertex Predictor Type
+** 0=Absolute coordinate of the current type
+** 1=Previous Vertex (PredIndex=Current-1)
+** 2=Previous Group (PredIndex=IndexA+(Current-IndexB))
+
+Values are sign folded, and represent a logical range of -1.0 to 1.0.
+* This logical value is multiplied with BoxSize to get the current coordinate or delta.
+* Values are encoded in the order 0, -1, 1, -2, 2, ...
+* For bytes, 127 maps to 1.0, and -127 to -1.0.
+* For words, 32767 maps to 1.0, and -32767 to -1.0.
+
+
+FOURCC("Vxyz"):
+* XYZ Vertex Data (3 component)
+
+FOURCC("Vxyw"):
+* XYZW Vertex Data (4 component)
+
+FOURCC("Vxxy"):
+* XY Vertex Data (2 component)
+
+FOURCC("Nxyz"):
+* Normal XYZ (3 component)
+
+FOURCC("Txst"):
+* ST Coordinates (2 component)
+
+FOURCC("Crgb"):
+* RGBA Colors (4 component)
