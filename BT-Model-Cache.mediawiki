@@ -41,6 +41,14 @@ Will use BTIC style packaging:
 * 0xEA, len:WORD56, tag:SIXTEENCC, data:BYTE[len-24]
 ** EIGHTCC or SIXTEENCC tag
 
+Data Types:
+* Multibyte numbers will be big-endian.
+* WORD: 16 bits, unsigned
+* SWORD: 16 bits, signed
+* WORD24: 24 bits, unsigned
+* SWORD24: 24 bits, signed
+* ...
+
 Top Level:
 Will consist of an EIGHTCC("BTMDLC00") marker, which will consist of a sequence of other markers. These markers will be regarded as top-level markers.
 
@@ -132,8 +140,31 @@ FOURCC("MeSH"):
 FOURCC("VeL1") / FOURCC("VeL2") / FOURCC("VeL3"):
 * Vertex element indices, 8/16/24 bits.
 
-Marker also contains Vertex, Normal, and Coordinate Data.
+The LODn marker also contains Vertex, Normal, and Coordinate Data.
 
+TWOCC("Ad")
+* Array Definition
+* arrayID:BYTE
+** Logical ID number for array
+* arrayLTy: BYTE
+** Array Logical Type
+* arrayElType:BYTE
+** Array element type
+** 1=Byte
+** 2=Short
+** 3=Int
+** 4=Float
+* arrayElSz:BYTE
+** Array element size (1-4)
+* arraySize:DWORD
+
+ArrayLTy:
+* 0=Invalid
+* 1=XYZ (Vertex)
+* 2=RGBA (Color)
+* 3=ST (Texture Coord)
+* 4=NORM (Normal)
+* 5=Elements
 
 === VASQ: Vertex Animation Sequence ===
 
@@ -153,14 +184,6 @@ TWOCC('Fr')
 ** ArrayID:BYTE
 ** ArrayOffset:WORD24
 *** Array Offset (Array offset in vectors)
-
-ArrayID:
-* 0=Invalid
-* 1=XYZ (Vertex)
-* 2=RGBA (Color)
-* 3=ST (Texture Coord)
-* 4=NORM (Normal)
-* 5=Elements
 
 
 === Vertex Data ===
@@ -203,20 +226,23 @@ Values are sign folded, and represent a logical range of -1.0 to 1.0.
 * For words, 32767 maps to 1.0, and -32767 to -1.0.
 
 
-FOURCC("Vxyz"):
-* XYZ Vertex Data (3 component)
+FOURCC("Va##"):
+* Vertex Array Data
+* Number is the ArrayID
 
-FOURCC("Vxyw"):
-* XYZW Vertex Data (4 component)
+=== Weighted Vertices ===
 
-FOURCC("Vxxy"):
-* XY Vertex Data (2 component)
+LOD0 Only.
 
-FOURCC("Nxyz"):
-* Normal XYZ (3 component)
+FOURCC("Wxyz"):
+* XYZ Weighted Vertex Data (4 component)
+* Each vertex consists of a bone relative XYZ coordinate and a weight value in W.
 
-FOURCC("Txst"):
-* ST Coordinates (2 component)
-
-FOURCC("Crgb"):
-* RGBA Colors (4 component)
+FOURCC("Widx")
+* Consists of an array of entries which refer to Wxyz.
+* boneID:WORD
+** Bone this weight applies to.
+* numWxyz:BYTE
+** Number of elements in the weighted vertex
+* idxWxyz:WORD24
+** Index into Wxyz table.
