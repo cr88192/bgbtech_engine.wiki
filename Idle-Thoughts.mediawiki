@@ -50,4 +50,4 @@ Magic Byte:
 * c: 0=Primitive, 1=Composite
 
 General tag layout is:
- Magic, Length, Tag, Data
+* Magic, Length, Tag, Data
