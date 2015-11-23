@@ -67,5 +67,5 @@ VLI / VLL / VLT
 * F0..F7 XX XX XX XX: 0-32G
 * ...
 * The logical value for a VLL will be sign-folded.
-* VLL>=0: Encodes a length, followed by data bytes.
-* VLL<0: Encodes a literal value, meaning depends on the tag.
+* VLL >= 0: Encodes a length, followed by data bytes.
+* VLL < 0: Encodes a literal value, meaning depends on the tag.
