@@ -28,26 +28,44 @@ Alternate tagging scheme, intended for similar uses to BTIC TLV.
 Unlike BTIC CTLV, words will be little-endian.
 
 Magic Byte:
-* 0xxxxxxx
-** Reserved for now
-** Possible: 0pmctttt
-** tttt=tag
-*** 1-14=Normal
-*** 15: VLT
+* 0pmctttt
+* tttt=tag
+** 0: Reserved
+** 1-14: Normal
+** 15: VLT
+** Length is a VLL.
 * 1pmcttss
 * tt
 ** 0=No Tag (Context)
 ** 1=TWOCC
 ** 2=FOURCC
-** 3=EIGHTCC or SIXTEENCC
+** 3=EIGHTCC or SIXTEENCC/UUID
 * ss
 ** 0=BYTE (Context/TWOCC Only)
 ** 1=WORD24
 ** 2=WORD40 (tt=3: EIGHTCC)
-** 3=WORD56 (tt=3: SIXTEENCC)
+** 3=WORD56 (tt=3: SIXTEENCC/UUID)
 * p: 0=Public, 1=Private
 * m: 0=Mandatory, 1=Optional
 * c: 0=Primitive, 1=Composite
+** Primitive tags contain non-TLV data.
+** Composite tags contain other TLV tags.
 
 General tag layout is:
 * Magic, Length, Tag, Data
+
+SIXTEENCC
+* May hold an EIGHTCC padded to 16 bytes, byte 8 is 0, bytes 9-15 are reserved.
+* May hold a 16-character name, with valid characters in the range of 20..7F
+* Interpreted as a UUID if the bit-pattern matches a UUID.
+
+VLI / VLL / VLT
+* 00..7F: 0-127
+* 80..BF XX: 0-16383
+* C0..DF XX XX: 0-2M
+* E0..EF XX XX XX: 0-256M
+* F0..F7 XX XX XX XX: 0-32G
+* ...
+* The logical value for a VLL will be sign-folded.
+* VLL>=0: Encodes a length, followed by data bytes.
+* VLL<0: Encodes a literal value, meaning depends on the tag.
