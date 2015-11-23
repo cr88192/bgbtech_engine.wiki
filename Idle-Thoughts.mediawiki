@@ -20,3 +20,34 @@ Represents 4x4 pixels in 32 bits. Average of 2bpp.
 * 10rr-rrrr gggg-gggb bbbb-bddd pppp-pppp (2x2x2)
 * 1111-1110 rrrr-rrrr gggg-gggg bbbb-bbbb (flat)
 
+
+== BTLV2 ==
+
+Alternate tagging scheme, intended for similar uses to BTIC TLV.
+
+Unlike BTIC CTLV, words will be little-endian.
+
+Magic Byte:
+* 0xxxxxxx
+** Reserved for now
+** Possible: 0pmctttt
+** tttt=tag
+*** 1-14=Normal
+*** 15: VLT
+* 1pmcttss
+* tt
+** 0=No Tag (Context)
+** 1=TWOCC
+** 2=FOURCC
+** 3=EIGHTCC or SIXTEENCC
+* ss
+** 0=BYTE   (N/A, Context/TWOCC Only)
+** 1=WORD24
+** 2=WORD40 (tt=3: EIGHTCC)
+** 3=WORD56 (tt=3: SIXTEENCC)
+* p: 0=Public, 1=Private
+* m: 0=Mandatory, 1=Optional
+* c: 0=Primitive, 1=Composite
+
+General tag layout is:
+ Magic, Length, Tag, Data
