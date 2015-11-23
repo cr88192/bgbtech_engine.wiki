@@ -41,7 +41,7 @@ Magic Byte:
 ** 2=FOURCC
 ** 3=EIGHTCC or SIXTEENCC
 * ss
-** 0=BYTE   (N/A, Context/TWOCC Only)
+** 0=BYTE (Context/TWOCC Only)
 ** 1=WORD24
 ** 2=WORD40 (tt=3: EIGHTCC)
 ** 3=WORD56 (tt=3: SIXTEENCC)
