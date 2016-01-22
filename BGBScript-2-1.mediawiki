@@ -33,7 +33,7 @@ Objects
 * Classes are Reference, Structs are Value
 ** Structs may support methods, but will not support inheritance.
 ** Unlike BGBScript, Value Classes will not be supported.
-* COM-like Object System
+* (Drop) COM-like Object System
 ** Objects may be exported to C as structs
 ** Will have C-callable VTables
 *** A trick will be used to make this work for plain C interpreters.
@@ -44,6 +44,7 @@ VM
 ** Variant will be its own type.
 ** Types will be tagged by the reference, not by the underlying memory object.
 *** For now, this limits 64-bit address space to 48 bits.
+** (Change) Tag both the reference and memory object, allowing untagged pointers as an edge case.
 
 Implementation
 * Logical 'string' type.
@@ -51,6 +52,7 @@ Implementation
 ** Backing Memory: UTF-16 or CP-8859-1.
 ** The choice of representation will be based on character range.
 ** The use of CP-8859-1 over UTF-8 is to allow O(1) random character access.
+** UTF-8 will be used for offline storage of string data, generally independent of character set.
 * Symbols and keywords will remain as UTF-8.
 ** Character access to these types will be in terms of bytes.
 
@@ -79,7 +81,16 @@ Integer types will be fixed size twos complement types.
 ** float16, 16-bit IEEE half-float
 
 
-SmallInt types will implicitly promote to int in operations.
+SmallInt types will implicitly promote to int in operations. If the destination is a wider type, then the types will implicitly promote to the wider type. This promotion will happen prior to performing arithmetic operations, and may be applied recursively.
+
+Example:
+ int i, j, k;
+ long l;
+ l=(i+j)+k;
+The values for i and j will promote to long prior to adding the values.
+
+For signed integer types, a right-shift operation will implicitly sign-extend the value. Shifts larger than the size of the type will behave as if they were done via multiple shifts less than the size of the type.
+
 
 A partial exception is operations between int and uint, which are to implicitly promote to long if the destination is SmallLong. If the destination is SmallInt, then it will promote to int.
 
