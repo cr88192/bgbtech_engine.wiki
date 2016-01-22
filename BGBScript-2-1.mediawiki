@@ -1,9 +1,6 @@
-Will consider this for a possible new effort I will call BGBScript-RT.
-The language will be repurposed as being a real-time subset of BGBScript.
 
-
-BGBScript RT
-* Possible: Reboot of BGBScript and BGBScript2 efforts.
+BGBScript 2-1
+* Possible: Reboot of BGBScript and BGBScript 2/RT efforts.
 * Will be statically typed and performance oriented.
 * Will change the canonical declaration syntax.
 ** Use Java / C# style declaration syntax.
@@ -13,6 +10,7 @@ BGBScript RT
 ** For RT uses, GC may be absent.
 ** Delete is to be used to release memory.
 ** An RAII like system may also be used for memory management.
+** Additionally, reference counting may be used.
 
 
 Scope Levels:
@@ -53,7 +51,7 @@ Implementation
 ** Backing Memory: UTF-16 or CP-8859-1.
 ** The choice of representation will be based on character range.
 ** The use of CP-8859-1 over UTF-8 is to allow O(1) random character access.
-* Symbols and keywords will remain UTF-8.
+* Symbols and keywords will remain as UTF-8.
 ** Character access to these types will be in terms of bytes.
 
 
@@ -64,7 +62,7 @@ Integer types will be fixed size twos complement types.
 * SmallInt:
 ** int, uint (32-bit)
 ** short, ushort (16-bit)
-** byte, ubyte (8-bit)
+** byte, sbyte (8-bit)
 ** char (16-bit in arrays, 32-bit as variables)
 *** char8, 8-bit unsigned char.
 *** char16, 16-bit unsigned char.
@@ -81,7 +79,7 @@ Integer types will be fixed size twos complement types.
 ** float16, 16-bit IEEE half-float
 
 
-SmallInt types will all implicitly promote to int in operations.
+SmallInt types will implicitly promote to int in operations.
 
 A partial exception is operations between int and uint, which are to implicitly promote to long if the destination is SmallLong. If the destination is SmallInt, then it will promote to int.
 
