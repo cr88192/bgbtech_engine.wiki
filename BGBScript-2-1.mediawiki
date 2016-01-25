@@ -428,7 +428,7 @@ ExpressionLiteral:
 ** Large String
 * '''{''' ( ''name'' ''':''' ''value'' ( ''',''' ) )* '''}''' ( ''':''' ''type'' )
 ** Dynamic Object
-* '''[''' exprlist ''']''' ( ''':''' ''type'' )
+* [ ''exprlist'' ] ( ''':''' ''type'' )
 ** Array
 * '''#{''' exprlist '''}'''
 ** List
