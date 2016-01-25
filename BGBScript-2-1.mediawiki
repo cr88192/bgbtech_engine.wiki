@@ -159,9 +159,10 @@ Objects may exist without an explicit class, and will exist as a key/value mappi
 
  var obj={x: 1, y: 2, z: 3};
 
-The
+The default type for members in ex-nihilo objects will be variant.
 
-likewise, classes may be used:
+
+Likewise, classes may be used:
  public class Foo extends Bar implements IBaz {
  	public int x, y;
  	public Foo(int x, int y, int z)
@@ -196,6 +197,10 @@ Within an object, multiple methods may exist with the same name but differing ar
 
 Similar will apply to ex-nihilo objects, where a matching method will first be checked for in the method namespace, followed by checking for a closure in the field namespace.
 
+Objects may be created using a type suffix.
+  Foo obj={x: 3, y: 4}:Foo;
+
+This will allocate an object of the specified type and initialize the fields to the default values.
 
 ==== Tail Position ====
 
@@ -226,6 +231,7 @@ Naturally, the scope visibility will be in lexical order.
 Dynamic variables may exist, but will be visible in terms of their declaration with the lexical context (a dynamic variable with no declaration within the lexically visible scope may not be accessed).
 
 However, with dynamic variables, their bound address will depend on the current call-frame. Similarly, each thread will have its own copies of each dynamic variable. For sake of this language, dynamic variables and Thread-Local-Storage will be regarded as equivalent.
+
 
 ==== Method and Field Namespaces ====
 
@@ -355,7 +361,7 @@ Triple Quote Strings:
 PackageStatement:
 * [ ''modifier'' * ] '''package''' ''qname'' '{' ''package-statement''* '}'
 * [ ''modifier'' * ] '''import''' ''package'' ';'
-* [ ''modifier'' * ] '''class''' ''classname'' [ '''extends''' ''superclass'' ] [ '''implements''' ''interfaces'' ] '{' ''declaration''* '}'
+* [ ''modifier'' * ] '''class''' ''classname'' [ '''extends''' superclass ] [ '''implements''' interfaces ] '{' ''declaration''* '}'
 * [ ''modifier'' * ] '''struct''' ''classname'' '{' ''declaration''* '}'
 * ''declaration''
 
@@ -420,7 +426,7 @@ ExpressionLiteral:
 * ''name''
 * """ ... """
 ** Large String
-* { ( ''name'': ''value'' [ ',' ] )* }
+* { ( ''name'': ''value'' [ ',' ] )* } [ : ''type'' ]
 ** Dynamic Object
 * [ exprlist ] [ : ''type'' ]
 ** Array
