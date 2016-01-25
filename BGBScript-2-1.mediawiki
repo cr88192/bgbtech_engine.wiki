@@ -359,18 +359,18 @@ Triple Quote Strings:
 
 
 PackageStatement:
-* [ ''modifier'' * ] '''package''' ''qname'' '{' ''package-statement''* '}'
-* [ ''modifier'' * ] '''import''' ''package'' ';'
-* [ ''modifier'' * ] '''class''' ''classname'' ( '''extends''' superclass ) ( '''implements''' interfaces ) '{' ''declaration''* '}'
-* [ ''modifier'' * ] '''struct''' ''classname'' '{' ''declaration''* '}'
+* ( ''modifier'' * ) '''package''' ''qname'' '{' ''package-statement''* '}'
+* ( ''modifier'' * ) '''import''' ''package'' ';'
+* ( ''modifier'' * ) '''class''' ''classname'' ( '''extends''' ''superclass'' ) ( '''implements''' ''interfaces'' ) '{' ''declaration''* '}'
+* ( ''modifier'' * ) '''struct''' ''classname'' '{' ''declaration''* '}'
 * ''declaration''
 
 
 Declaration:
-* [ ''modifier'' * ] ''typeexpression'' ''declname'' ( '=' ''expression'' ) ';'
-* [ ''modifier'' * ] ''typeexpression'' ''declname'' '(' ''argslist'' ')' ''block''
-* [ ''modifier'' * ] '''var''' ''declname'' ( : ''typeexpression'' ) ( '=' ''expression'' ) ';'
-* [ ''modifier'' * ] '''function''' ''declname'' '(' ''argslist'' ')' ( : ''typeexpression'' ) ''block''
+* ( ''modifier'' * ) ''typeexpression'' ''declname'' ( '=' ''expression'' ) ';'
+* ( ''modifier'' * ) ''typeexpression'' ''declname'' '''(''' ''argslist'' ''')''' ''block''
+* ( ''modifier'' * ) '''var''' ''declname'' ( : ''typeexpression'' ) ( '=' ''expression'' ) ';'
+* ( ''modifier'' * ) '''function''' ''declname'' '''(''' ''argslist'' ''')''' ( : ''typeexpression'' ) ''block''
 
 
 Block:
@@ -384,16 +384,16 @@ TailStatement:
 
 BlockStatement:
 * ''declaration''
-* '''if''' '(' ''cond-expression'' ')' ''then-block'' [ '''else''' ''else-block'' ]
-* '''for''' '(' ''init'' ';' ''cond'' ';' ''step'' ')' ''block''
-* '''while''' '(' ''cond'' ')' ''block''
-* '''do''' ''block'' '''while''' '(' ''cond'' ')' ';'
-* '''switch''' '(' ''indexexpr'' ')' ''block''
+* '''if''' '''(''' ''cond-expression'' ''')''' ''then-block'' ( '''else''' ''else-block'' )
+* '''for''' '''(''' ''init'' ';' ''cond'' ';' ''step'' ''')''' ''block''
+* '''while''' '''(''' ''cond'' ''')''' ''block''
+* '''do''' ''block'' '''while''' '''(''' ''cond'' ''')''' ';'
+* '''switch''' '''(''' ''indexexpr'' ''')''' ''block''
 * '''case''' ''expr'' ':'
 * '''default''' ':'
 * ''identifier'' ':'
 ** Label
-* '''try''' ''block'' [ '''catch''' '(' ''args'' ')' ''catch-block'' ]* [ '''finally''' ''final-block'' ]
+* '''try''' ''block'' ( '''catch''' '''(''' ''args'' ''')''' ''catch-block'' )* ( '''finally''' ''final-block'' )
 * ''statement'' ';'
 
 Statement:
@@ -421,55 +421,55 @@ ExpressionLiteral:
 ** String Literal
 * 'char'
 ** Character Literal
-* ''integer'' [ ''typesuffix'' ]
-* ''real'' [ ''typesuffix'' ]
+* ''integer'' ( ''typesuffix'' )
+* ''real'' ( ''typesuffix'' )
 * ''name''
 * """ ... """
 ** Large String
-* { ( ''name'': ''value'' [ ',' ] )* } [ : ''type'' ]
+* '''{''' ( ''name'' ''':''' ''value'' ( ''',''' ) )* '''}''' ( ''':''' ''type'' )
 ** Dynamic Object
-* [ exprlist ] [ : ''type'' ]
+* '''[''' exprlist ''']''' ( ''':''' ''type'' )
 ** Array
-* #{ exprlist }
+* '''#{''' exprlist '''}'''
 ** List
-* ( ''Expression'' )
+* '''(''' ''Expression'' ''')'''
 ** Parenthesized Expression
-* '''function''' [ ''name'' ] '(' ''argslist '' ')' [ : ''type'' ] ''body''
+* '''function''' ( ''name'' ) '''(''' ''argslist '' ''')''' ( ''':''' ''type'' ) ''body''
 ** Closure
-* '''new''' ''typeexpression'' [ ( ''argslist'' ) ]
+* '''new''' ''typeexpression'' ( '''(''' ''argslist'' ''')''' )
 * '''delete''' ''expression''
 * '''sizeof''' ''expression''
 
 OperatorPrecedence:
 * ''ExpressionLiteral''
 * postfix:
-** ''postfix'' ++
-** ''postfix'' --
-** ''postfix'' [ ''index'' ]
-** ''postfix'' ( ''exprlist'' )
-** ''postfix'' . ''ExpressionLiteral''
-** ''postfix'' -> ''ExpressionLiteral''
+** ''postfix'' '''++'''
+** ''postfix'' '''--'''
+** ''postfix'' '''[''' ''index'' ''']'''
+** ''postfix'' '''(''' ''exprlist'' ''')'''
+** ''postfix'' '''.''' ''ExpressionLiteral''
+** ''postfix'' '''->''' ''ExpressionLiteral''
 ** ''ExpressionLiteral''
 * unary:
-** ++ ''unary''
-** -- ''unary''
-** + ''unary''
-** - ''unary''
-** ~ ''unary''
-** ! ''unary''
-** * ''unary''
-** & ''unary''
+** '''++''' ''unary''
+** '''--''' ''unary''
+** '''+''' ''unary''
+** '''-''' ''unary''
+** '''~''' ''unary''
+** '''!''' ''unary''
+** '''*''' ''unary''
+** '''&''' ''unary''
 ** ''postfix''
-* muldiv: *, /, %
+* muldiv: '''*''', '''/''', '''%'''
 ** ''muldiv'' ''op'' ''unary''
 ** ''unary''
-* addsub: +, -
+* addsub: '''+''', '''-'''
 ** ''addsub'' ''op'' ''muldiv''
 ** ''muldiv''
 * shlr: &lt;&lt;, &gt;&gt;, &gt;&gt;&gt;
 ** ''shlr'' ''op'' ''addsub''
 ** ''addsub''
-* relcmp: &lt;, &gt;, &lt;=, &gt;=, in, instanceof, is, as, as!
+* relcmp: &lt;, &gt;, &lt;=, &gt;=, '''in''', '''instanceof''', '''is''', '''as''', '''as!'''
 ** ''relcmp'' ''op'' ''shlr''
 ** ''relcmp'' '''is''' ''typeexpression''
 *** Returns boolean indicating if a given expression is a given type.
@@ -482,23 +482,23 @@ OperatorPrecedence:
 *** Cast expression to a given type.
 *** Will throw CastException if the cast fails.
 ** ''shlr''
-* eqcmp: ==, !=, ===, !==
+* eqcmp: '''==''', '''!=''', '''===''', '''!=='''
 ** ''eqcmp'' ''op'' ''relcmp''
 ** ''relcmp''
-* bitop: &, |, ^
+* bitop: '''&''', '''|''', '''^'''
 ** ''bitop'' ''op'' ''eqcmp''
 ** ''eqcmp''
-* logop: &&, ||
+* logop: '''&&''', '''||'''
 ** ''logop'' ''op'' ''bitop''
 ** ''bitop''
 * tern: ?:
-** ''logop'' ? ''tern'' : ''tern''
+** ''logop'' '''?''' ''tern'' ''':''' ''tern''
 ** ''logop''
 * assignop: =, +=, -=, *=, /=, &lt;&lt;=, &gt;&gt;=, &gt;&gt;&gt;=, &=, |=, ^=
 ** ''bitop'' ''op'' ''assignop''
 ** ''bitop''
-* comma: ','
-** ''comma'' , ''assignop''
+* comma: ''','''
+** ''comma'' ''',''' ''assignop''
 ** ''assignop''
 * Expression: ''comma''
 
