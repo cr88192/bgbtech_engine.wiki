@@ -159,6 +159,8 @@ Objects may exist without an explicit class, and will exist as a key/value mappi
 
  var obj={x: 1, y: 2, z: 3};
 
+The
+
 likewise, classes may be used:
  public class Foo extends Bar implements IBaz {
  	public int x, y;
