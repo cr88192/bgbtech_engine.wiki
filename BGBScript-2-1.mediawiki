@@ -361,21 +361,21 @@ Triple Quote Strings:
 PackageStatement:
 * [ ''modifier'' * ] '''package''' ''qname'' '{' ''package-statement''* '}'
 * [ ''modifier'' * ] '''import''' ''package'' ';'
-* [ ''modifier'' * ] '''class''' ''classname'' [ '''extends''' superclass ] [ '''implements''' interfaces ] '{' ''declaration''* '}'
+* [ ''modifier'' * ] '''class''' ''classname'' ( '''extends''' superclass ) ( '''implements''' interfaces ) '{' ''declaration''* '}'
 * [ ''modifier'' * ] '''struct''' ''classname'' '{' ''declaration''* '}'
 * ''declaration''
 
 
 Declaration:
-* [ ''modifier'' * ] ''typeexpression'' ''declname'' [ '=' ''expression'' ] ';'
+* [ ''modifier'' * ] ''typeexpression'' ''declname'' ( '=' ''expression'' ) ';'
 * [ ''modifier'' * ] ''typeexpression'' ''declname'' '(' ''argslist'' ')' ''block''
-* [ ''modifier'' * ] '''var''' ''declname'' [ : ''typeexpression'' ] [ '=' ''expression'' ] ';'
-* [ ''modifier'' * ] '''function''' ''declname'' '(' ''argslist'' ')' [ : ''typeexpression'' ] ''block''
+* [ ''modifier'' * ] '''var''' ''declname'' ( : ''typeexpression'' ) ( '=' ''expression'' ) ';'
+* [ ''modifier'' * ] '''function''' ''declname'' '(' ''argslist'' ')' ( : ''typeexpression'' ) ''block''
 
 
 Block:
 * ''BlockStatement''
-* '{' ''BlockStatement''* [ ''TailStatement'' ] '}'
+* '{' ''BlockStatement''* ( ''TailStatement'' ) '}'
 
 TailStatement:
 * ''BlockStatement''
