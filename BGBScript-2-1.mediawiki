@@ -577,13 +577,17 @@ Modifier:
 Special Number Modifiers
 * '''ltlendian'''
 ** Number is little endian.
+** This modifier will only apply to struct members.
 * '''bigendian'''
 ** Number is big endian.
+** This modifier will only apply to struct members.
 * '''saturate'''
 ** Number uses saturating arithmetic.
 ** Number will implicitly clamp to the normal range for the type.
 ** '''saturate(''' ''min'', ''max'' ''')'''
 *** Define the minimum and maximum values for clamping.
+*** Will add an implicit range clamp when values are stored, with clamps narrower than the range of the type.
+*** This will not have an effect on the results of intermediate calculations.
 
 TypeName:
 * ''qname''
