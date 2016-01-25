@@ -91,8 +91,13 @@ The values for i and j will promote to long prior to adding the values.
 
 For signed integer types, a right-shift operation will implicitly sign-extend the value. Shifts larger than the size of the type will behave as if they were done via multiple shifts less than the size of the type.
 
-
 A partial exception is operations between int and uint, which are to implicitly promote to long if the destination is SmallLong. If the destination is SmallInt, then it will promote to int.
+
+Implicit narrowing conversions are to result in a warning, except:
+* If the wider type was due to implicit widening.
+* If the value can be statically determined to fall within the range of the narrower type.
+* Implicit int-to-char conversions may also generate a warning, unless produced via an arithmetic operation on a char type.
+
 
 Variant will exist as a dynamically typed type. Values cast to variant will remember their original type and value, with the exception that numeric types may promote to a larger numeric type.
 
@@ -453,10 +458,10 @@ OperatorPrecedence:
 * addsub: +, -
 ** ''addsub'' ''op'' ''muldiv''
 ** ''muldiv''
-* shlr: <<, >>, >>>
+* shlr: &lt;&lt;, &gt;&gt;, &gt;&gt;&gt;
 ** ''shlr'' ''op'' ''addsub''
 ** ''addsub''
-* relcmp: <, >, <=, >=, in, instanceof, is, as, as!
+* relcmp: &lt;, &gt;, &lt;=, &gt;=, in, instanceof, is, as, as!
 ** ''relcmp'' ''op'' ''shlr''
 ** ''relcmp'' '''is''' ''typeexpression''
 *** Returns boolean indicating if a given expression is a given type.
@@ -481,7 +486,7 @@ OperatorPrecedence:
 * tern: ?:
 ** ''logop'' ? ''tern'' : ''tern''
 ** ''logop''
-* assignop: =, +=, -=, *=, /=, <<=, >>=, >>>=, &=, |=, ^=
+* assignop: =, +=, -=, *=, /=, &lt;&lt;=, &gt;&gt;=, &gt;&gt;&gt;=, &=, |=, ^=
 ** ''bitop'' ''op'' ''assignop''
 ** ''bitop''
 * comma: ','
@@ -568,6 +573,17 @@ Modifier:
 ** Indicates that the variable may be modified asynchronously.
 ** This causes changes to a variable to be immediately visible between threads.
 ** Other variables may have their values cached temporarily.
+
+Special Number Modifiers
+* '''ltlendian'''
+** Number is little endian.
+* '''bigendian'''
+** Number is big endian.
+* '''saturate'''
+** Number uses saturating arithmetic.
+** Number will implicitly clamp to the normal range for the type.
+** '''saturate(''' ''min'', ''max'' ''')'''
+*** Define the minimum and maximum values for clamping.
 
 TypeName:
 * ''qname''
